@@ -1,0 +1,6 @@
+{
+  "s3_bucket_default_encryption": {
+    "impact": "Data exposure",
+    "attack": "Attacker can read unencrypted data at rest"
+  }
+}

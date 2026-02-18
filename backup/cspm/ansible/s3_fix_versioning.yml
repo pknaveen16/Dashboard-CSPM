@@ -1,0 +1,9 @@
+- hosts: localhost
+  gather_facts: no
+  tasks:
+    - name: Enable S3 versioning
+      command: >
+        aws s3api put-bucket-versioning
+        --bucket projectcspm
+        --versioning-configuration Status=Enabled
+

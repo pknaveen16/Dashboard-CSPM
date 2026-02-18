@@ -1,0 +1,13 @@
+- hosts: localhost
+  gather_facts: no
+  tasks:
+    - name: Remove public bucket policy
+      command: >
+        aws s3api delete-bucket-policy --bucket projectcspm
+      ignore_errors: yes
+
+    - name: Enable bucket-level block public access
+      command: >
+        aws s3api put-public-access-block
+        --bucket projectcspm
+        --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true

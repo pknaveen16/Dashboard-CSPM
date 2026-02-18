@@ -1,0 +1,21 @@
+- name: Fix public S3 bucket exposure
+  hosts: localhost
+  connection: local
+  gather_facts: no
+  tasks:
+    - name: Enable account level block public access
+      command: >
+        aws s3control put-public-access-block
+        --account-id 485304455769
+        --public-access-block-configuration
+        BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true
+
+    - name: Remove bucket policy
+      command: aws s3api delete-bucket-policy --bucket projectcspm
+      ignore_errors: yes
+
+    - name: Enable S3 default encryption
+      command: >
+        aws s3api put-bucket-encryption
+        --bucket projectcspm
+        --server-side-encryption-configuration '{"Rules":[{"ApplyServerSideEncryptionByDefault":{"SSEAlgorithm":"AES256"}}]}'

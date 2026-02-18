@@ -1,0 +1,7 @@
+{
+  "s3_bucket_default_encryption": {
+    "problem": "Bucket has no default encryption",
+    "risk": "Data at rest is not protected",
+    "fix": "Enabled AES256 default encryption"
+  }
+}
